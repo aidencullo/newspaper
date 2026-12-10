@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>The Morning Gazette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#2b2118;
+    --desk-2:#1c150f;
+    --paper:#f3e9d2;
+    --paper-2:#eadfc4;
+    --ink:#211a12;
+    --ink-soft:#4a3d2c;
+    --rule:#211a12;
+    --accent:#7a2e1d;
+    --shadow:rgba(0,0,0,.55);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --desk:#14100c;
+      --desk-2:#0c0906;
+      --paper:#e8dcbd;
+      --paper-2:#ddcda6;
+      --ink:#241b10;
+      --ink-soft:#52422c;
+      --rule:#241b10;
+      --accent:#7a2e1d;
+      --shadow:rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    padding:28px 14px max(40px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(255,214,150,.14), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 2px, transparent 2px 90px),
+      linear-gradient(180deg, var(--desk), var(--desk-2));
+    color:var(--ink);
+    font-family:"Old Standard TT", Georgia, "Times New Roman", serif;
+  }
+  .sheet{
+    max-width:1180px;
+    margin:0 auto;
+    background:
+      radial-gradient(900px 500px at 15% 0%, rgba(122,84,32,.10), transparent 55%),
+      radial-gradient(700px 500px at 90% 100%, rgba(122,84,32,.12), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(90,64,30,.025) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, var(--paper), var(--paper-2));
+    box-shadow:0 30px 80px var(--shadow), 0 4px 18px var(--shadow);
+    padding:clamp(18px,4vw,52px) clamp(16px,4.5vw,58px) clamp(28px,4vw,48px);
+    border:1px solid rgba(60,42,18,.35);
+  }
+  /* ---------- Masthead ---------- */
+  .topline{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    font-size:.82rem; letter-spacing:.06em; text-transform:uppercase;
+    padding-bottom:8px;
+  }
+  .masthead{
+    text-align:center;
+    border-top:4px double var(--rule);
+    padding-top:14px;
+  }
+  .masthead h1{
+    font-family:"UnifrakturMaguntia", "Old English Text MT", serif;
+    font-weight:400;
+    font-size:clamp(3rem, 10.5vw, 7.2rem);
+    line-height:.95;
+    margin:6px 0 4px;
+    letter-spacing:.01em;
+  }
+  .motto{
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    font-size:clamp(.95rem,2.4vw,1.15rem);
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .dateline{
+    display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    border-top:1px solid var(--rule);
+    border-bottom:4px double var(--rule);
+    padding:7px 2px;
+    font-size:.92rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .dateline .edition{font-weight:700}
+  nav.sections{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px;
+    border-bottom:1px solid var(--rule);
+    padding:4px 0;
+  }
+  nav.sections a{
+    color:var(--ink); text-decoration:none;
+    font-variant:small-caps; letter-spacing:.08em; font-size:1.02rem;
+    padding:9px 12px; min-height:38px; display:inline-flex; align-items:center;
+  }
+  nav.sections a:hover, nav.sections a:focus-visible{ color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+  nav.sections .sep{ align-self:center; color:var(--ink-soft); }
+
+  /* ---------- Type ---------- */
+  h2,h3{font-family:"Playfair Display", Georgia, serif; margin:0;}
+  p{ margin:0 0 .85em; font-size:1.06rem; line-height:1.55; text-align:justify; hyphens:auto; }
+  .byline{
+    text-align:center; text-transform:uppercase; letter-spacing:.14em;
+    font-size:.8rem; color:var(--ink-soft); margin:10px 0 14px;
+  }
+  .deck{
+    font-family:"IM Fell English", serif; font-style:italic;
+    text-align:center; font-size:clamp(1.05rem,2.6vw,1.3rem);
+    line-height:1.4; color:var(--ink-soft); margin:10px auto 4px; max-width:44em;
+  }
+  .dropcap::first-letter{
+    font-family:"Playfair Display", serif; font-weight:900;
+    float:left; font-size:3.6em; line-height:.82;
+    padding:4px 10px 0 0;
+  }
+  .ornament{ text-align:center; letter-spacing:.6em; margin:18px 0 4px; color:var(--ink-soft); }
+  .rule-double{ border-top:4px double var(--rule); margin:26px 0; }
+  .section-head{
+    text-align:center; margin:6px 0 20px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem,4.5vw,2.4rem); font-weight:900;
+    text-transform:uppercase; letter-spacing:.04em;
+    display:inline-block; padding:0 18px;
+  }
+  .section-head::before,.section-head::after{
+    content:""; display:block; border-top:1px solid var(--rule); margin:0 auto;
+  }
+  .section-head::before{ margin-bottom:10px; }
+  .section-head::after{ margin-top:10px; border-top:3px double var(--rule); }
+
+  /* ---------- Lead story ---------- */
+  .lead{ padding-top:26px; }
+  .lead h2{
+    text-align:center; font-weight:900; text-transform:uppercase;
+    font-size:clamp(2rem,6.2vw,4.1rem); line-height:1.04; letter-spacing:.01em;
+  }
+  figure{ margin:20px 0 8px; }
+  figure img{
+    width:100%; height:auto; display:block;
+    border:1px solid rgba(60,42,18,.55);
+    outline:4px double rgba(60,42,18,.45); outline-offset:5px;
+    filter:sepia(.18) contrast(1.02);
+  }
+  figcaption{
+    font-family:"IM Fell English", serif; font-style:italic;
+    text-align:center; color:var(--ink-soft);
+    font-size:.98rem; line-height:1.45; padding:12px 8px 0;
+  }
+  .columns{ column-count:3; column-gap:34px; column-rule:1px solid rgba(60,42,18,.4); margin-top:18px; }
+  .columns p{ break-inside:avoid; }
+  .more{ display:none; }
+  .more.open{ display:block; }
+  .continue-btn{
+    display:block; margin:14px auto 0; min-height:40px;
+    background:transparent; color:var(--ink);
+    border:1px solid var(--rule); outline:3px double rgba(60,42,18,.5); outline-offset:2px;
+    font-family:"Old Standard TT", serif; font-variant:small-caps; letter-spacing:.1em;
+    font-size:1rem; padding:8px 22px; cursor:pointer;
+  }
+  .continue-btn:hover,.continue-btn:focus-visible{ background:rgba(122,46,29,.08); color:var(--accent); }
+
+  /* ---------- Article grid ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  }
+  .article{ padding:4px 26px 10px; }
+  .article + .article{ border-left:1px solid rgba(60,42,18,.4); }
+  .article h3{
+    font-size:1.55rem; line-height:1.15; font-weight:800; text-align:center; margin-bottom:4px;
+  }
+  .article .sub{
+    text-align:center; font-family:"IM Fell English", serif; font-style:italic;
+    color:var(--ink-soft); margin-bottom:12px; font-size:1rem; line-height:1.35;
+  }
+  .article p{ font-size:1.02rem; }
+  .dateline-inline{ font-variant:small-caps; letter-spacing:.05em; font-weight:700; }
+
+  /* ---------- Boxes: weather, markets, classifieds, ad ---------- */
+  .boxes{ display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:26px; align-items:start; }
+  .box{
+    border:1px solid var(--rule); outline:3px double rgba(60,42,18,.5); outline-offset:3px;
+    padding:18px 20px 12px; margin:4px;
+  }
+  .box h3{
+    text-align:center; text-transform:uppercase; letter-spacing:.06em;
+    font-size:1.25rem; font-weight:900; margin-bottom:12px;
+    border-bottom:1px solid var(--rule); padding-bottom:8px;
+  }
+  .box p{ font-size:1rem; }
+  table{ width:100%; border-collapse:collapse; font-size:1rem; }
+  th,td{ padding:6px 4px; text-align:left; border-bottom:1px dotted rgba(60,42,18,.55); }
+  th{ font-variant:small-caps; letter-spacing:.06em; }
+  td.num, th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .classified{ border-bottom:1px dotted rgba(60,42,18,.55); padding:8px 0; }
+  .classified:last-child{ border-bottom:none; }
+  .classified strong{ font-variant:small-caps; letter-spacing:.04em; }
+  .classified p{ margin:2px 0 4px; text-align:left; font-size:.98rem; }
+  .ad{ text-align:center; }
+  .ad .ad-big{
+    font-family:"Playfair Display", serif; font-weight:900; text-transform:uppercase;
+    font-size:1.7rem; line-height:1.1; margin:6px 0;
+  }
+  .ad p{ text-align:center; }
+  .ad .price{
+    font-family:"Playfair Display", serif; font-weight:800; font-size:1.3rem; color:var(--accent);
+  }
+
+  .editorial{ max-width:760px; margin:0 auto; }
+  .editorial h3{ text-align:center; font-size:1.9rem; font-weight:900; margin-bottom:6px; }
+  .signature{ text-align:right; font-family:"IM Fell English", serif; font-style:italic; font-size:1.1rem; }
+
+  footer{
+    margin-top:34px; border-top:4px double var(--rule); padding-top:14px;
+    text-align:center; color:var(--ink-soft); font-size:.95rem; line-height:1.6;
+  }
+  footer .finis{ font-family:"IM Fell English", serif; font-style:italic; letter-spacing:.2em; text-transform:uppercase; }
+
+  @media (max-width: 900px){
+    .columns{ column-count:2; }
+    .grid{ grid-template-columns:1fr 1fr; }
+    .article:nth-child(3){ grid-column:1 / -1; border-left:none; border-top:1px solid rgba(60,42,18,.4); padding-top:22px; margin-top:14px; }
+    .boxes{ grid-template-columns:1fr 1fr; }
+    .boxes .box:last-child{ grid-column:1 / -1; }
+  }
+  @media (max-width: 620px){
+    body{ padding:0 0 max(24px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+    .sheet{ border-left:none; border-right:none; }
+    .columns{ column-count:1; }
+    .grid{ grid-template-columns:1fr; }
+    .article{ padding:18px 2px 6px; }
+    .article + .article{ border-left:none; border-top:1px solid rgba(60,42,18,.4); }
+    .article:nth-child(3){ margin-top:0; }
+    .boxes{ grid-template-columns:1fr; }
+    .dateline{ justify-content:center; text-align:center; }
+    .topline{ justify-content:center; text-align:center; }
+    p{ text-align:left; }
+    .lead p, .editorial p{ text-align:justify; }
+  }
+  @media print{
+    body{ background:#fff; padding:0; }
+    .sheet{ box-shadow:none; max-width:none; }
+    nav.sections, .continue-btn{ display:none; }
+    .more{ display:block; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <div class="topline">
+    <span>Vol. I &nbsp;·&nbsp; No. 1</span>
+    <span>Dummy Edition — Placeholder Articles</span>
+    <span>Price Two Cents</span>
+  </div>
+
+  <header class="masthead">
+    <h1>The Morning Gazette</h1>
+    <p class="motto">“All the News That Is Fit to Set in Type”</p>
+  </header>
+
+  <div class="dateline">
+    <span id="today">Thursday, December 10, 2026</span>
+    <span class="edition">Morning Edition</span>
+    <span>Eight Pages</span>
+  </div>
+
+  <nav class="sections" aria-label="Sections">
+    <a href="#front">Front Page</a><span class="sep" aria-hidden="true">❦</span>
+    <a href="#town">Town &amp; Country</a><span class="sep" aria-hidden="true">❦</span>
+    <a href="#commerce">Commerce</a><span class="sep" aria-hidden="true">❦</span>
+    <a href="#arts">Arts &amp; Sport</a><span class="sep" aria-hidden="true">❦</span>
+    <a href="#classifieds">Classifieds</a><span class="sep" aria-hidden="true">❦</span>
+    <a href="#editorial">Editorial</a>
+  </nav>
+
+  <!-- ================= LEAD STORY ================= -->
+  <article class="lead" id="front">
+    <h2>The Clock Tower Strikes Thirteen, and the Whole Town Looks Up</h2>
+    <p class="deck">Citizens pause in the market square as the great bell sounds an hour that does not exist; the clock-keeper blames the frost, the mayor blames the pigeons, and nobody is in a hurry to go back to work.</p>
+    <p class="byline">By Our Special Correspondent</p>
+
+    <figure>
+      <img src="assets/front-page-engraving.webp" alt="Engraving of an old-time city street with newsboys, a horse-drawn carriage, an early motorcar, and a clock tower in the distance">
+      <figcaption>The market square at the hour in question, as drawn by our artist on the spot. The motorcar, readers will note, arrived precisely on time — a first for the season.</figcaption>
+    </figure>
+
+    <div class="columns">
+      <p class="dropcap"><span class="dateline-inline">Market Square, this morning.</span> — At precisely seven o’clock, by every watch in the square, the clock tower struck thirteen. Bakers stopped with loaves halfway to the oven. The tram conductor rang his own bell twice, as if in reply. A horse, unimpressed, continued eating.</p>
+      <p>The tower’s keeper, Mr. Elias Thorne, who has wound the great clock every morning for thirty-one years, descended the ninety-four steps at a pace witnesses described as “undignified but understandable,” and announced that the mechanism was sound, the weights were true, and the extra stroke was, in his words, “the frost getting into the arithmetic.”</p>
+      <p>The Mayor, arriving by bicycle, offered a competing theory involving the pigeons, who have lately taken to roosting upon the bell rope. “A pigeon,” His Worship declared, “is a citizen of no schedule. We cannot build a timetable around him.”</p>
+      <div class="more" id="lead-more">
+        <p>By eight o’clock the square had returned to its ordinary business, though shopkeepers report that trade was brisk, several customers having decided that an extra hour, however imaginary, ought not to be wasted. The Gazette’s own office clock, it should be recorded, struck seven, and was promptly accused by the composing room of a lack of ambition.</p>
+        <p>A committee of inquiry has been appointed. It will meet at noon, or possibly at thirteen, and its findings will be reported in these columns with the seriousness the matter deserves — which is to say, some.</p>
+      </div>
+    </div>
+    <button class="continue-btn" id="continue-btn" aria-expanded="false" aria-controls="lead-more">Continued — Read On</button>
+  </article>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= TOWN & COUNTRY ================= -->
+  <section id="town">
+    <div class="section-head"><h2>Town &amp; Country</h2></div>
+    <div class="grid">
+      <article class="article">
+        <h3>Council Votes New Lamps for Lantern Lane</h3>
+        <p class="sub">Gaslight to reach the last dark corner of the parish by Michaelmas</p>
+        <p class="dropcap">After three evenings of debate and one memorable nap, the town council voted on Tuesday to extend the gas lamps the full length of Lantern Lane, ending a darkness so complete that residents had taken to navigating by memory and good humour.</p>
+        <p>Opposition came chiefly from the Lamplighters’ Guild, whose members fear that a brighter lane means fewer tips from grateful pedestrians. A compromise — brighter lamps, dimmer at weekends — was proposed, laughed at, and quietly adopted.</p>
+      </article>
+
+      <article class="article">
+        <h3>The 6:10 Train Arrives at 6:10</h3>
+        <p class="sub">Railway officials “as surprised as anyone”</p>
+        <p class="dropcap">Passengers on the morning train from Millbrook were treated yesterday to a spectacle unseen since the timetable was printed: the 6:10 arriving at ten minutes past six. The stationmaster checked his watch, then the clock, then his watch again.</p>
+        <p>“We shall investigate,” said a spokesman for the railway, “to ensure it does not become a habit the public comes to expect.” Commuters, meanwhile, were seen smiling into their newspapers, which this journal chooses to take as a compliment.</p>
+      </article>
+
+      <article class="article">
+        <h3>Prize Marrow Weighs In at Forty Pounds</h3>
+        <p class="sub">Village show judges demand a second scale</p>
+        <p class="dropcap">Mrs. Ada Pemberton’s marrow, the talk of three parishes, was weighed at the village show on Saturday and found to be forty pounds, two ounces, and — according to one judge — “mostly confidence.”</p>
+        <p>The marrow will be exhibited at the county fair before being retired, with honours, into soup. Mrs. Pemberton credits her success to “talking to it plainly and never once mentioning the weather.”</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= COMMERCE / WEATHER / AD ================= -->
+  <section id="commerce">
+    <div class="section-head"><h2>Commerce &amp; the Almanac</h2></div>
+    <div class="boxes">
+      <div class="box">
+        <h3>The Weather</h3>
+        <p><strong>To-day:</strong> Fair and cold, with a wind from the north-west and every prospect of the washing drying by noon.</p>
+        <p><strong>To-morrow:</strong> Much the same, only more so. Umbrellas may be left at home, where they will be wanted.</p>
+        <p><strong>Sun rises</strong> 7:12 · <strong>sets</strong> 4:28.<br><strong>Moon:</strong> Waxing, and looking pleased about it.</p>
+      </div>
+
+      <div class="box">
+        <h3>Market Prices</h3>
+        <table>
+          <thead><tr><th>Commodity</th><th class="num">Yesterday</th><th class="num">To-day</th></tr></thead>
+          <tbody>
+            <tr><td>Wheat, per bushel</td><td class="num">4s 6d</td><td class="num">4s 7d</td></tr>
+            <tr><td>Butter, per pound</td><td class="num">1s 2d</td><td class="num">1s 2d</td></tr>
+            <tr><td>Eggs, per dozen</td><td class="num">9d</td><td class="num">10d</td></tr>
+            <tr><td>Coal, per ton</td><td class="num">18s</td><td class="num">17s 6d</td></tr>
+            <tr><td>Tea, per pound</td><td class="num">2s 4d</td><td class="num">2s 3d</td></tr>
+            <tr><td>Newspapers, each</td><td class="num">2¢</td><td class="num">2¢</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px"><em>Eggs firm on account of the cold; coal easier; newspapers, as ever, excellent value.</em></p>
+      </div>
+
+      <div class="box ad">
+        <h3>Advertisement</h3>
+        <p class="ad-big">Dr. Hartwell’s<br>Invigorating Tonic</p>
+        <p>For the Tired, the Listless, and the Generally Behindhand. One spoonful at breakfast and the day stands no chance.</p>
+        <p class="price">Sixpence the Bottle</p>
+        <p><em>Sold at all respectable chemists.<br>Respectable chemists, apply within.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= ARTS & SPORT ================= -->
+  <section id="arts">
+    <div class="section-head"><h2>Arts &amp; Sport</h2></div>
+    <div class="grid">
+      <article class="article">
+        <h3>“The Miller’s Daughter” Charms the Playhouse</h3>
+        <p class="sub">A comedy in three acts, two of them intentional</p>
+        <p class="dropcap">The Playhouse was full on Friday for the opening of <em>The Miller’s Daughter</em>, a comedy whose plot — a miller, a daughter, and a suitor disguised as a sack of flour — held the audience in a state of continuous and audible delight.</p>
+        <p>Miss Clara Vane, in the title role, received three bouquets and one proposal, the latter from the gallery and therefore not binding. The production runs until Saturday, weather and flour permitting.</p>
+      </article>
+
+      <article class="article">
+        <h3>Bicycle Race Decided by a Hat</h3>
+        <p class="sub">Photo-finish unnecessary; millinery decisive</p>
+        <p class="dropcap">Saturday’s ten-mile bicycle race ended in controversy when Mr. Thomas Reed crossed the line a wheel behind Mr. Henry Cobb, but with his hat — blown forward by a following wind — a full yard ahead.</p>
+        <p>The judges, after consulting the rule book and finding it silent on hats, awarded the prize jointly. Both gentlemen have agreed to a rematch, hatless, which the town awaits with undisguised interest.</p>
+      </article>
+
+      <article class="article">
+        <h3>Choir Seeks Tenor; Tenor Seeks Choir</h3>
+        <p class="sub">A correspondence in two advertisements</p>
+        <p class="dropcap">The parish choir advertised last week for a tenor “of good character and moderate volume.” In the same column, a tenor advertised for a choir “of good character and moderate expectations.”</p>
+        <p>The Gazette is pleased to report that the parties have been introduced, rehearsed on Thursday, and parted on excellent terms — the choir having found its tenor, and the tenor, by all accounts, having found rather more than he bargained for.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= CLASSIFIEDS ================= -->
+  <section id="classifieds">
+    <div class="section-head"><h2>Classified Advertisements</h2></div>
+    <div class="boxes">
+      <div class="box">
+        <h3>Lost &amp; Found</h3>
+        <div class="classified"><strong>Lost</strong><p>One umbrella, black, answers to nothing. Left on the 6:10 train, which arrived on time and therefore caught its owner unprepared. Reward: gratitude, and the umbrella’s safe return to a better owner.</p></div>
+        <div class="classified"><strong>Found</strong><p>One hour, between seven and eight this morning, in the vicinity of the clock tower. Owner may claim it at the Gazette office by describing it accurately.</p></div>
+      </div>
+      <div class="box">
+        <h3>Situations Vacant</h3>
+        <div class="classified"><strong>Wanted</strong><p>A compositor who can set type faster than the editor can change his mind. Apply at this office, early, before he does.</p></div>
+        <div class="classified"><strong>Wanted</strong><p>A lamplighter for Lantern Lane, weekends dimmer. Must be on good terms with pigeons.</p></div>
+      </div>
+      <div class="box">
+        <h3>For Sale</h3>
+        <div class="classified"><strong>For Sale</strong><p>One marrow, forty pounds, prize-winning, suitable for exhibition or soup. No reasonable offer refused; several unreasonable ones entertained.</p></div>
+        <div class="classified"><strong>For Sale</strong><p>Bicycle, swift, with hat of proven racing pedigree. Sold together or not at all.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule-double"></div>
+
+  <!-- ================= EDITORIAL ================= -->
+  <section id="editorial" class="editorial">
+    <div class="section-head"><h2>From the Editor’s Desk</h2></div>
+    <h3>On the Thirteenth Stroke</h3>
+    <p class="byline">The Editor</p>
+    <p class="dropcap">A town that cannot laugh at its own clock tower is a town taking itself too seriously, and we have no intention of joining it. Yesterday the bell gave us an hour we had not earned, and the square — bakers, conductors, mayors, and one entirely unbothered horse — spent it well.</p>
+    <p>These columns will continue to report the news as it happens, the weather as it threatens, and the marrows as they grow. If, on some future morning, the tower strikes fourteen, readers may be assured of a full account, a committee of inquiry, and — should the pigeons be responsible — a strongly worded letter.</p>
+    <p class="signature">— The Editor</p>
+  </section>
+
+  <p class="ornament" aria-hidden="true">❦ ❦ ❦</p>
+
+  <footer>
+    <div class="finis">Finis</div>
+    <p>The Morning Gazette · Printed &amp; Published at the Gazette Office, Market Square<br>
+    Dummy edition — every article above is a placeholder, set in type to show the shape of the paper.</p>
+  </footer>
+
+</main>
+
+<script>
+  // Date line follows the reader's day, in old-fashioned form.
+  (function () {
+    var el = document.getElementById('today');
+    try {
+      el.textContent = new Date().toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    } catch (e) { /* keep the printed date */ }
+
+    var btn = document.getElementById('continue-btn');
+    var more = document.getElementById('lead-more');
+    btn.addEventListener('click', function () {
+      var open = more.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Fold the Paper' : 'Continued — Read On';
+    });
+  })();
+</script>
+</body>
+</html>
